@@ -1,16 +1,17 @@
-# Recommendation System Detailed Design
 
-## Problem Statement
+
+# Problem Statement
 
 Our current recommendation system faces two critical challenges:
 
-1. Bigquery doesn't allow good support over writes, due which we have to scan tables just to remove reported / deleted / watched videos.
+1. **Bigquery and cost consiterations**: 
+    - Bigquery doesn't allow good support over writes, due which we have to scan tables just to remove reported / deleted / watched videos.
     - Our vector index is a flat table indexed on embeddings. We are forced to store metadata fields within this index to avoid joins.
     - We are indexing the entire content library, which we want to avoid using the clustering + candidate_generation process.
 
 2. **Undifferentiated User Treatment**: We apply the same computational resources to all users regardless of activity level.
 
-## Hypothesis
+# Hypothesis
 
 Can we dramatically reduce computational complexity in recommendation systems while maintaining acceptable quality by strategically clustering similar users? We hypothesize that by ranking user-item pairs through a multi-stage approach, we can progressively reduce computational load without significant degradation in recommendation quality.
 
@@ -26,21 +27,21 @@ By implementing efficient candidate generation techniques after user clustering,
 
 ![Multi-Stage Filtering Approach](https://github.com/user-attachments/assets/af06ed26-0b00-4776-ae3a-da78780cd82e)
 
-## Proposed Solution
+# Proposed Solution
 
-### Key Parameters
+## Key Parameters
 
 - **M**: Last M months' history to consider for recommendations
 - **W**: Number of videos watched in last M months
 
-### User Clustering Strategy
+## User Clustering Strategy
 
 1. Generate user embeddings based on watch history
    - Simple average or transformation of latest watched items' embedding history
    - Incorporate base features for better segmentation
    - Update embeddings daily for users who have watched at least W videos
 
-### Candidate Generation Approaches
+## Candidate Generation Approaches
 
 1. **Apriori Algorithm for Item-to-Next-Item Probability**
    - Calculate P(item_j | item_i, activity_type)
@@ -66,7 +67,7 @@ By implementing efficient candidate generation techniques after user clustering,
    - Category-based diversification
    - Advanced models like Microsoft's XCLIP
 
-### Candidate Mapping Process
+## Candidate Mapping Process
 
 Two primary candidate types:
 1. user_id → item_list (mapped to cluster)
@@ -78,7 +79,7 @@ For a query user:
 
 ![Candidate Mapping Process](https://github.com/user-attachments/assets/39b21e35-3ebd-4f4e-97d3-ce3bae7e2ccd)
 
-### Quality Assurance Mechanisms
+## Quality Assurance Mechanisms
 
 1. **Watched Item Filtering**
    - Use BLOOM filters to remove previously watched content
