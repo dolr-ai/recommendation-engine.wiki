@@ -95,7 +95,7 @@ For a query user:
 3. **Deduplication**
    - Use existing framework to ensure diverse recommendations
 
-## System Architecture
+# System Architecture
 
 The architecture consists of five main components:
 
@@ -130,7 +130,7 @@ The architecture consists of five main components:
    - Output: Clean recommendation feed
 
 
-## Architectures Considered
+# Architectures Considered
 
 We evaluated several industry-standard approaches:
 1. Video description and similarity-based algorithm
