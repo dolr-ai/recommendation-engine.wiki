@@ -1,4 +1,3 @@
-# API Documentation
 **This document only documents new feed architecture endpoints.**
 
 This document provides cURL commands to test both V1 (post_id as int) and V2 (post_id as string) API endpoints.
