@@ -185,3 +185,18 @@ Check debug info:
 ```bash
 curl -X GET "$BASE_URL/debug"
 ```
+
+----
+Please NOTE these parameters. 
+
+These parameters are to be kept empty as it filtering of watched items and reported items are now being handled internally:
+```
+    "exclude_watched_items": [],
+    "exclude_reported_items": [],
+```
+
+
+This parameter is used by Komal to filter out some videos on the go, and can be used if needed.
+```
+    "exclude_items": []
+```
