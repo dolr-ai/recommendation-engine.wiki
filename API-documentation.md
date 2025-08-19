@@ -2,6 +2,9 @@
 
 This document provides cURL commands to test both V1 (post_id as int) and V2 (post_id as string) API endpoints.
 
+**NOTE**:
+- 19 Aug 2025: As of now post_id is still a number v1 sends it as integer, whereas v2 sends it as a string(int). We have prepared our apis for future changes that would occur, currently web ml feed uses v1 i.e integer post_id.
+
 ## `BASE_URL` and `USER_ID`
 
 BASE_URL refers to service url. 
