@@ -152,7 +152,7 @@ curl -X POST "$BASE_URL/recommendations/cache" \
     }
   ],
   "processing_time_ms": 1250.5,
-  "error": null,
+  "error": "",
   "debug": {...}
 }
 ```
@@ -170,7 +170,7 @@ curl -X POST "$BASE_URL/recommendations/cache" \
     }
   ],
   "processing_time_ms": 1250.5,
-  "error": null,
+  "error": "",
   "debug": {...}
 }
 ```
@@ -203,3 +203,7 @@ This parameter is used by Komal to filter out some videos on the go, and can be 
 ```
     "exclude_items": []
 ```
+
+----
+
+updated model validators: error will be empty string instead of null now
