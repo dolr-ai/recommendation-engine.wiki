@@ -235,7 +235,7 @@ curl -X POST "$BASE_URL/v3/recommendations/cache" \
   }'
 ```
 
-## Expected Response Differences
+## Expected Response
 
 ### V3 Response (post_id as string)
 ```json
@@ -257,25 +257,6 @@ curl -X POST "$BASE_URL/v3/recommendations/cache" \
 }
 ```
 
-### V2 Response (post_id as string)
-```json
-{
-  "posts": [
-    {
-            "video_id": "c60b4ba02e5b42f3adfe8e5d981a9783",
-            "canister_id": "vp7uq-jaaaa-aaaak-ags4q-cai",
-            "post_id": "494",
-            "publisher_user_id": "jqto5-vg2vg-cckmi-gnhr4-gzoy6-ubwok-ppgob-ii7f3-sij3m-gewiq-qqe",
-            "nsfw_probability": 0.28,
-            "num_views_loggedin": 0,
-            "num_views_all": 1
-    }
-  ],
-  "processing_time_ms": 1250.5,
-  "error": "",
-  "debug": {...}
-}
-```
 
 ## Health Check
 
